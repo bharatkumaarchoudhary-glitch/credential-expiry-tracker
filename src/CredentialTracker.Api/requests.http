@@ -1,0 +1,22 @@
+@host = http://localhost:5299
+
+### Department dashboard
+GET {{host}}/api/compliance/summary
+
+### Everything expiring in the next 30 days (and anything missing)
+GET {{host}}/api/compliance/expiring?withinDays=30
+
+### One person's status today
+GET {{host}}/api/staff/S0001/compliance
+
+### ...or on any future date (e.g. before a rota is published)
+GET {{host}}/api/staff/S0001/compliance?asOf=2027-04-01
+
+### Record a renewal
+POST {{host}}/api/staff/S0001/credentials
+Content-Type: application/json
+
+{ "type": "BlsCertification", "issuedOn": "2026-12-01", "expiresOn": "2028-12-01", "documentReference": "BLS-2026-0441" }
+
+### Run the reminder job now (it also runs on start-up and every 24 hours)
+POST {{host}}/api/jobs/expiry-scan
